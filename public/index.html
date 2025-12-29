@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>학교 출석 관리 시스템</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    h1 { color: #2c3e50; }
+    button { padding: 10px 20px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h1>학교 출석 관리 시스템</h1>
+  <p>학생 출석 조회 및 등록</p>
+
+  <h2>학생 출석 조회</h2>
+  <input type="number" id="studentId" placeholder="학생 ID">
+  <button onclick="getAttendance()">조회</button>
+  <ul id="attendanceList"></ul>
+
+  <script>
+    async function getAttendance() {
+      const studentId = document.getElementById('studentId').value;
+      const res = await fetch(`/attendance/${studentId}`);
+      const data = await res.json();
+
+      const list = document.getElementById('attendanceList');
+      list.innerHTML = '';
+      data.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = `${item.attendance_date}: ${item.status}`;
+        list.appendChild(li);
+      });
+    }
+  </script>
+</body>
+</html>
